@@ -17,15 +17,11 @@
 \usepackage{microtype} % Slightly tweak font spacing for aesthetics
 \usepackage[english]{babel} % Language hyphenation and typographical rules
 \usepackage{amsthm, amsmath, amssymb} % Mathematical typesetting
-\usepackage{mathptmx}
-
 \usepackage{float} % Improved interface for floating objects
 \usepackage[final, colorlinks = false, 
-            linkcolor = blue, 
+            linkcolor = black, 
             citecolor = purple]{hyperref} % For hyperlinks in the PDF
 \usepackage{bookmark}
-\setcounter{tocdepth}{-1} % Only for demonstration
-
 
 \usepackage{xcolor}
 
@@ -73,17 +69,6 @@
   format=\textcolor{\citecolor},
   label=\color{\citecolor}\fbox{\arabic*}\color{black}
   }%     in that case, at least label must be specified using \setlist
-  \newcommand{\reading}[2][\citecolor]{\color{#1} \fullcite{#2} \color{black}}
-\newlist{todolist}{itemize}{2}
-\setlist[todolist]{label=$\square$}
-
-\usepackage{pifont}
-\newcommand{\cmark}{\ding{51}}%
-\newcommand{\xmark}{\ding{55}}%
-\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}%
-\hspace{-2.5pt}}
-\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
-
 
 
 \usepackage[style=apa,
@@ -100,11 +85,25 @@
 % }
 
 
+%%--------- TO-DO List --------------
+% from https://tex.stackexchange.com/questions/247681/how-to-create-checkbox-todo-list
+\usepackage{enumitem}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}%
+\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+
+
+
 
 \usepackage{epigraph} 
 %% ----------------------- Ploting packages
 \usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\pgfplotsset{compat=1.15}
 
 % \theoremstyle{definition}
 % \newtheorem{exmp}{Example}[section]
@@ -178,6 +177,7 @@
 %----------------------------------------------------------------------------------------
 \newcommand{\note}[1]{\marginpar{\scriptsize \textcolor{red}{#1}}} % Enables comments in red on margin
 \newcommand{\question}[1]{\emph{\color{darkblue}#1\color{black}}}
+\newcommand{\reading}[1]{\color{\citecolor} \fullcite{#1} \color{black}}
 \newcommand{\sidenote}[1]{\marginpar{\scriptsize \textcolor{red}{#1}}} % Enables comments in red on margin
 
 \newcommand{\file}[1]{\emph{\color{blue}#1\color{black}}}
@@ -194,10 +194,6 @@
 \newcommand{\average}[1][\cdot]{\langle #1 \rangle}
 
 
-% \newcommand{\articlebookmark}[1]{\pdfbookmark[1]{\citetitle{#1}}{#1}}
-
-
-
 \newcommand{\reportheader}[2]{
     \newpage
     \fancyhead[C]{}
@@ -205,13 +201,13 @@
     \begin{minipage}{0.1\textwidth} 
     \raggedright
     % \footnotesize
-    First Name\hfill\\   
-    Last Name\hfill
+    Jakin\hfill\\   
+    Yau\hfill
     \end{minipage}
     \begin{minipage}{0.79\textwidth} 
     \centering 
     \large 
-    Project Name\\ 
+    Notes on Linear Stability Theory\\ 
     \normalsize 
     #1\\ % Title
     \end{minipage}
