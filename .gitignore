@@ -1,0 +1,5 @@
+
+#LATEX
+*.bbl
+*.synctex.gz
+*.pdf
